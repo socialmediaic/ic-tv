@@ -1,0 +1,22 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+Thumbs.db
+*.log
+# entorno local y vistas auxiliares
+.env
+.env.*
+.agent/
+.agents/
+.impeccable/
+.claude/
+.cursor/
+.mcp.json
+AGENTS.md
+CLAUDE.md
+PRODUCT.md
+DESIGN.md
+metadata.json
+*.backup.html

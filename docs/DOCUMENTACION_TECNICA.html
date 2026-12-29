@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IC-TV — Kiosko Interactivo Táctil — Documentación Técnica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #121212;
+      --surface: #181818;
+      --surface-2: #1F1F1F;
+      --border: #2A2A2A;
+      --border-strong: #383838;
+      --text-strong: #F0F0F0;
+      --text: #B8B8B8;
+      --text-muted: #7D7D7D;
+      --pre-bg: #161616;
+      --pre-text: #E6E6E6;
+      --accent: #E4000B;
+      --accent-soft: rgba(228, 0, 11, 0.09);
+      --accent-border: rgba(228, 0, 11, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #FFFFFF;
+      --surface: #F7F7F7;
+      --surface-2: #EFEFEF;
+      --border: #E2E2E2;
+      --border-strong: #CCCCCC;
+      --text-strong: #141414;
+      --text: #3D3D3D;
+      --text-muted: #737373;
+      --pre-bg: #F5F5F5;
+      --pre-text: #1A1A1A;
+      --accent: #E4000B;
+      --accent-soft: rgba(228, 0, 11, 0.07);
+      --accent-border: rgba(228, 0, 11, 0.3);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      border-top: 3px solid var(--accent);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 26px 28px 72px;
+    }
+
+    .doc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      height: 24px;
+      width: auto;
+      color: var(--text-strong);
+      display: block;
+    }
+
+    .doc-top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .doc-top-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .doc-top-meta .dot {
+      color: var(--accent);
+      margin: 0 4px;
+    }
+
+    .theme-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      background: rgba(228, 0, 11, 0.16);
+    }
+
+    .theme-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .title-block {
+      margin-bottom: 30px;
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .title-block h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-strong);
+    }
+
+    .title-block p {
+      margin: 0 0 20px;
+      color: var(--text);
+      font-size: 14.5px;
+      max-width: 800px;
+    }
+
+    .ficha {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent);
+      background: var(--surface);
+    }
+
+    .ficha-item {
+      padding: 11px 14px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .ficha-item:nth-child(3n) {
+      border-right: none;
+    }
+
+    .ficha-item:nth-last-child(-n+3) {
+      border-bottom: none;
+    }
+
+    .ficha-label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .ficha-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-strong);
+      overflow-wrap: anywhere;
+    }
+
+    .ficha-val a {
+      color: var(--text-strong);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-border);
+      text-underline-offset: 3px;
+    }
+
+    .ficha-val a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    .grid-body {
+      display: grid;
+      grid-template-columns: 195px minmax(0, 1fr);
+      align-items: stretch;
+      width: 100%;
+      border-top: 1px solid var(--border);
+      padding-top: 26px;
+    }
+
+    .side-nav-wrap {
+      padding-right: 22px;
+      min-width: 0;
+    }
+
+    .side-nav {
+      position: sticky;
+      top: 24px;
+    }
+
+    .side-nav-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+
+    .side-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .side-nav li {
+      margin: 0;
+    }
+
+    .side-nav a {
+      display: block;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: color 0.12s, border-color 0.12s, background-color 0.12s;
+    }
+
+    .side-nav a:hover {
+      color: var(--text-strong);
+    }
+
+    .side-nav a.active {
+      color: var(--text-strong);
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    main {
+      min-width: 0;
+      width: 100%;
+      border-left: 1px solid var(--border);
+      padding-left: 34px;
+    }
+
+    section {
+      min-width: 0;
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-strong);
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    h2 .sec-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-strong);
+      margin: 20px 0 8px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text);
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li::marker {
+      color: var(--accent);
+    }
+
+    li strong {
+      color: var(--text-strong);
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    p code, li code, td code {
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border: 1px solid var(--border);
+      color: var(--text-strong);
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      margin: 10px 0 16px;
+      padding: 13px 15px;
+      background: var(--pre-bg);
+      color: var(--pre-text);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      width: 100%;
+      max-width: 100%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .note {
+      border: 1px solid var(--accent-border);
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 10px 14px;
+      margin: 14px 0;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .note strong {
+      color: var(--text-strong);
+    }
+
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 10px 0 16px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--text-strong);
+      font-weight: 600;
+      font-size: 11.5px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--accent-border);
+    }
+
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    footer .accent-mark {
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @media (max-width: 820px) {
+      .page {
+        padding: 20px 16px 48px;
+      }
+      .ficha {
+        grid-template-columns: 1fr 1fr;
+      }
+      .ficha-item:nth-child(3n) {
+        border-right: 1px solid var(--border);
+      }
+      .ficha-item:nth-child(2n) {
+        border-right: none;
+      }
+      .ficha-item:nth-last-child(-n+3) {
+        border-bottom: 1px solid var(--border);
+      }
+      .ficha-item:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+      .grid-body {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .side-nav-wrap {
+        padding-right: 0;
+      }
+      .side-nav {
+        position: static;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 12px 14px;
+      }
+      .side-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+      }
+      .side-nav a {
+        padding: 3px 6px;
+        border-left: none;
+      }
+      main {
+        border-left: none;
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .ficha {
+        grid-template-columns: 1fr;
+      }
+      .ficha-item {
+        border-right: none !important;
+        border-bottom: 1px solid var(--border) !important;
+      }
+      .ficha-item:last-child {
+        border-bottom: none !important;
+      }
+    }
+
+    @media print {
+      body { background: #FFFFFF; color: #141414; border-top: none; }
+      .page { max-width: 100%; padding: 0; }
+      .side-nav-wrap, .theme-btn { display: none; }
+      .grid-body { display: block; border-top: none; padding-top: 0; }
+      main { border-left: none; padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="doc-top">
+      <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 187.57 39.87" fill="currentColor" aria-label="Instituto Continental">
+        <path d="M46.63,22.42H18a4.61,4.61,0,0,1-.44-2A4.53,4.53,0,0,1,18,18.51H46.63a29,29,0,0,1,.4-3.26H16.34a7.82,7.82,0,0,0,0,10.42H47a28.85,28.85,0,0,1-.4-3.25"></path>
+        <path d="M51.5,36.75H9A26,26,0,0,1,9,4.18H51.5A29.86,29.86,0,0,1,54,.92H7.47A29.3,29.3,0,0,0,7.47,40H54a30.85,30.85,0,0,1-2.53-3.26"></path>
+        <path d="M48,29.58H13.47a15.28,15.28,0,0,1,0-18.25H48A28.48,28.48,0,0,1,49.3,8.08H11.92a18.55,18.55,0,0,0,0,24.76H49.3A29.86,29.86,0,0,1,48,29.58"></path>
+        <path d="M67.93,39.18a6.53,6.53,0,0,1-2.69-3.1,10.89,10.89,0,0,1-.85-4.56,11.36,11.36,0,0,1,.85-4.59A6.7,6.7,0,0,1,68,23.86a8.39,8.39,0,0,1,4.43-1.09,9,9,0,0,1,3,.48,6.6,6.6,0,0,1,2.37,1.39,5.87,5.87,0,0,1,1.44,2,7.26,7.26,0,0,1,.57,2.58H76.9a4.14,4.14,0,0,0-1.26-2.89,4.89,4.89,0,0,0-3.36-1.13,5.11,5.11,0,0,0-2.71.67,4.25,4.25,0,0,0-1.68,1.9,7.09,7.09,0,0,0-.46,1.65,11.77,11.77,0,0,0-.16,2.09,14.66,14.66,0,0,0,.14,2.12,6.4,6.4,0,0,0,.48,1.62,4.13,4.13,0,0,0,1.68,1.91,5.21,5.21,0,0,0,2.71.66,6.22,6.22,0,0,0,1.94-.29,4.32,4.32,0,0,0,1.49-.84,3.9,3.9,0,0,0,1.23-2.93H79.8a6.71,6.71,0,0,1-.53,2.6,5.85,5.85,0,0,1-1.43,2,6.54,6.54,0,0,1-2.39,1.4,9.56,9.56,0,0,1-3,.47,8.56,8.56,0,0,1-4.47-1.09"></path>
+        <path d="M84.32,39.32a5,5,0,0,1-2-2.29,7,7,0,0,1-.59-3,7.14,7.14,0,0,1,.59-3,5,5,0,0,1,2-2.29A6.38,6.38,0,0,1,87.67,28,6.45,6.45,0,0,1,91,28.8a5,5,0,0,1,2,2.29,7.34,7.34,0,0,1,.59,3,7.48,7.48,0,0,1-.59,3,4.88,4.88,0,0,1-2,2.28,6.45,6.45,0,0,1-3.37.82,6.38,6.38,0,0,1-3.35-.83m5.14-1.81a2.62,2.62,0,0,0,1.07-1.21,5.6,5.6,0,0,0,.36-2.23,5.45,5.45,0,0,0-.36-2.22,2.62,2.62,0,0,0-1.07-1.23,3.51,3.51,0,0,0-1.79-.42,3.41,3.41,0,0,0-1.77.42,2.66,2.66,0,0,0-1.06,1.23,5.28,5.28,0,0,0-.38,2.22,5.42,5.42,0,0,0,.38,2.23,2.66,2.66,0,0,0,1.06,1.21,3.23,3.23,0,0,0,1.77.44,3.32,3.32,0,0,0,1.79-.44"></path>
+        <path d="M105.27,29.18a4.9,4.9,0,0,1,1.16,3.52v7.17h-2.6V33.22a3.46,3.46,0,0,0-.64-2.29,2.46,2.46,0,0,0-2-.73A2.76,2.76,0,0,0,99.1,31a3.34,3.34,0,0,0-.74,2.35v6.53H95.74V28.28h2.62v1.3A4.25,4.25,0,0,1,102,28a4.36,4.36,0,0,1,3.29,1.21"></path>
+        <rect x="118.14" y="28.28" width="2.62" height="11.59"></rect>
+        <path d="M133.05,29.18a4.9,4.9,0,0,1,1.16,3.52v7.17h-2.6V33.22a3.4,3.4,0,0,0-.64-2.29,2.46,2.46,0,0,0-2-.73,2.76,2.76,0,0,0-2.13.79,3.34,3.34,0,0,0-.73,2.35v6.53h-2.63V28.28h2.63v1.3A4.23,4.23,0,0,1,129.76,28a4.36,4.36,0,0,1,3.29,1.21"></path>
+        <path d="M145.29,36.65a2.44,2.44,0,0,0,.24-.8h2.6a4.37,4.37,0,0,1-1.37,2.88,5.26,5.26,0,0,1-1.89,1.05,7.55,7.55,0,0,1-2.43.37,7.06,7.06,0,0,1-3.47-.8,4.89,4.89,0,0,1-2.09-2.27,7.38,7.38,0,0,1-.57-3,9,9,0,0,1,.14-1.63,6.45,6.45,0,0,1,.43-1.37,4.81,4.81,0,0,1,2.05-2.27,7.21,7.21,0,0,1,6.64,0,4.72,4.72,0,0,1,2,2.24,6.61,6.61,0,0,1,.49,1.68,15.51,15.51,0,0,1,.13,2.08H139a4.53,4.53,0,0,0,.36,1.63,2.46,2.46,0,0,0,1.13,1.23,4,4,0,0,0,1.94.43,4.54,4.54,0,0,0,1.37-.19,2.91,2.91,0,0,0,1-.54,2.58,2.58,0,0,0,.51-.69m-6-4.89a3.65,3.65,0,0,0-.31,1.11h6.5a5.73,5.73,0,0,0-.28-1.21,2.7,2.7,0,0,0-1.11-1.18,3.75,3.75,0,0,0-1.83-.4,2.93,2.93,0,0,0-3,1.68"></path>
+        <path d="M160,29.18a4.9,4.9,0,0,1,1.16,3.52v7.17h-2.6V33.22a3.46,3.46,0,0,0-.64-2.29,2.46,2.46,0,0,0-2-.73,2.76,2.76,0,0,0-2.13.79,3.34,3.34,0,0,0-.74,2.35v6.53h-2.62V28.28h2.62v1.3A4.25,4.25,0,0,1,156.67,28,4.36,4.36,0,0,1,160,29.18"></path>
+        <path d="M182.9,33.08v6.79h-2.62v-1.3a4.78,4.78,0,0,1-4,1.58,6.17,6.17,0,0,1-2.61-.5,2.91,2.91,0,0,1-1.49-1.46,3.88,3.88,0,0,1-.3-1.56,3.72,3.72,0,0,1,.28-1.52,3.24,3.24,0,0,1,2-1.78,11.67,11.67,0,0,1,3.67-.49h2.41v-.3a5.11,5.11,0,0,0-.05-.75,2.08,2.08,0,0,0-.19-.6c-.35-.76-1.15-1.14-2.41-1.14a4.19,4.19,0,0,0-1.59.26,1.61,1.61,0,0,0-.87.83,2.25,2.25,0,0,0-.17.78h-2.64a3.87,3.87,0,0,1,.33-1.68c.68-1.51,2.31-2.27,4.92-2.27a7.21,7.21,0,0,1,3.1.57,3.41,3.41,0,0,1,1.72,1.77,6.91,6.91,0,0,1,.47,2.77m-2.62,1.8v-.14H178a9.17,9.17,0,0,0-2.15.21,1.5,1.5,0,0,0-1.11.78,1.39,1.39,0,0,0-.14.66,1.7,1.7,0,0,0,.14.71,1.44,1.44,0,0,0,.83.73,3.64,3.64,0,0,0,1.39.24,4,4,0,0,0,1.89-.4A2.4,2.4,0,0,0,180,36.49a4.21,4.21,0,0,0,.29-1.61"></path>
+        <rect x="184.95" y="23.58" width="2.62" height="16.29"></rect>
+        <path d="M121,25.23a1.55,1.55,0,1,0-1.55,1.55A1.55,1.55,0,0,0,121,25.23"></path>
+        <path d="M80,6.41a4.91,4.91,0,0,1,1.15,3.52V17.1h-2.6V10.46a3.42,3.42,0,0,0-.64-2.3,2.44,2.44,0,0,0-2-.73,2.76,2.76,0,0,0-2.13.79,3.39,3.39,0,0,0-.73,2.35V17.1H70.5V5.51h2.62v1.3a4.24,4.24,0,0,1,3.62-1.6A4.37,4.37,0,0,1,80,6.41"></path>
+        <rect x="104.98" y="5.51" width="2.62" height="11.59"></rect>
+        <path d="M85.77,16.89a3.47,3.47,0,0,1-1.69-1.71,4.61,4.61,0,0,1-.38-1.93h2.55a2.34,2.34,0,0,0,.24,1.11,2.22,2.22,0,0,0,2.25,1.13c1.15,0,1.86-.3,2.12-.9A1.59,1.59,0,0,0,91,14a1.54,1.54,0,0,0-.12-.61,1.22,1.22,0,0,0-.53-.57,4.29,4.29,0,0,0-.9-.37c-.35-.1-.85-.21-1.5-.34a8.46,8.46,0,0,1-2.24-.82,2.91,2.91,0,0,1-1.33-1.4,3.18,3.18,0,0,1-.23-1.28A3,3,0,0,1,86,5.74a6.06,6.06,0,0,1,2.67-.53,6.24,6.24,0,0,1,2.69.52,3.25,3.25,0,0,1,1.59,1.53A4.21,4.21,0,0,1,93.23,9H90.75a2.58,2.58,0,0,0-.19-1,1.61,1.61,0,0,0-.75-.73A2.82,2.82,0,0,0,88.59,7c-1,0-1.56.26-1.82.78a1.38,1.38,0,0,0-.09.54,1,1,0,0,0,.09.47,1.28,1.28,0,0,0,.6.62,3.46,3.46,0,0,0,.91.36c.32.09.8.21,1.43.35a11.29,11.29,0,0,1,2.4.88,3.14,3.14,0,0,1,1.36,1.41,3.39,3.39,0,0,1,.23,1.3,4.09,4.09,0,0,1-.28,1.54,3.31,3.31,0,0,1-1.76,1.62,7.39,7.39,0,0,1-3,.55,6.79,6.79,0,0,1-2.92-.56"></path>
+        <path d="M144.69,16.55a5,5,0,0,1-2-2.29,6.9,6.9,0,0,1-.59-2.95,7.07,7.07,0,0,1,.59-3,5.1,5.1,0,0,1,2-2.3,7.31,7.31,0,0,1,6.73,0,5.06,5.06,0,0,1,2,2.3,7.11,7.11,0,0,1,.6,3,7.38,7.38,0,0,1-.6,3,5,5,0,0,1-2,2.28,6.57,6.57,0,0,1-3.37.81,6.34,6.34,0,0,1-3.36-.83m5.14-1.8a2.72,2.72,0,0,0,1.08-1.22,5.58,5.58,0,0,0,.36-2.22,5.47,5.47,0,0,0-.36-2.23,2.64,2.64,0,0,0-1.08-1.23,3.47,3.47,0,0,0-1.78-.42,3.41,3.41,0,0,0-1.77.42,2.68,2.68,0,0,0-1.07,1.23,5.52,5.52,0,0,0-.38,2.23,5.57,5.57,0,0,0,.38,2.22,2.76,2.76,0,0,0,1.07,1.22,3.32,3.32,0,0,0,1.77.43,3.38,3.38,0,0,0,1.78-.43"></path>
+        <path d="M97.73,16.4a4,4,0,0,1-.86-2.87V7.67h-1.8V5.51h1.8V.92h2.6V5.51h3.28V7.67H99.47v5.39a2.23,2.23,0,0,0,.43,1.52,1.78,1.78,0,0,0,1.36.49,5.15,5.15,0,0,0,1.4-.19v2.17a10.32,10.32,0,0,1-2.18.24,3.69,3.69,0,0,1-2.75-.89"></path>
+        <path d="M112.39,16.4a4,4,0,0,1-.87-2.87V7.67h-1.79V5.51h1.79V.92h2.6V5.51h3.29V7.67h-3.29v5.39a2.22,2.22,0,0,0,.44,1.52,1.76,1.76,0,0,0,1.36.49,5.08,5.08,0,0,0,1.39-.19v2.17a10.23,10.23,0,0,1-2.17.24,3.69,3.69,0,0,1-2.75-.89"></path>
+        <path d="M107.84,2.47A1.55,1.55,0,1,0,106.29,4a1.55,1.55,0,0,0,1.55-1.55"></path>
+        <path d="M64.39.92h2.73V17.1H64.39Z"></path>
+        <path d="M130.31,5.51V17h-2.59V15.67a4.19,4.19,0,0,1-3.6,1.62,4.37,4.37,0,0,1-3.29-1.2,4.75,4.75,0,0,1-1.16-3.48V5.51h2.59v6.58a3.35,3.35,0,0,0,.64,2.27,2.47,2.47,0,0,0,1.95.73,2.79,2.79,0,0,0,2.13-.8,3.3,3.3,0,0,0,.74-2.32V5.51Z"></path>
+        <path d="M135.25,16.4a4,4,0,0,1-.86-2.87V7.67h-1.8V5.51h1.8V.92H137V5.51h3.28V7.67H137v5.39a2.23,2.23,0,0,0,.43,1.52,1.78,1.78,0,0,0,1.36.49,5.15,5.15,0,0,0,1.4-.19v2.17a10.32,10.32,0,0,1-2.18.24,3.69,3.69,0,0,1-2.75-.89"></path>
+        <path d="M110.7,39.17a4,4,0,0,1-.86-2.87V30.43H108V28.28h1.8V23.69h2.6v4.59h3.29v2.15h-3.29v5.39a2.24,2.24,0,0,0,.44,1.53,1.74,1.74,0,0,0,1.36.48,4.72,4.72,0,0,0,1.39-.19v2.18a10.23,10.23,0,0,1-2.17.24,3.72,3.72,0,0,1-2.76-.89"></path>
+        <path d="M165.39,39.17a4,4,0,0,1-.86-2.87V30.43h-1.8V28.28h1.8V23.69h2.6v4.59h3.29v2.15h-3.29v5.39a2.19,2.19,0,0,0,.44,1.53,1.74,1.74,0,0,0,1.36.48,4.72,4.72,0,0,0,1.39-.19v2.18a10.23,10.23,0,0,1-2.17.24,3.72,3.72,0,0,1-2.76-.89"></path>
+      </svg>
+      <div class="doc-top-right">
+        <span class="doc-top-meta">Documentación Técnica <span class="dot">·</span> Marketing · Eventos Presenciales</span>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Cambiar tema" title="Cambiar modo de color"></button>
+      </div>
+    </header>
+
+    <div class="title-block">
+      <div class="kicker">Experiencia Touchscreen · Eventos y Ferias</div>
+      <h1>IC-TV (Kiosko Interactivo Táctil)</h1>
+      <p>Aplicación SPA optimizada para tótems táctiles y pantallas de gran formato (vertical u horizontal) en ferias vocacionales, con 7 secciones de exploración, sistema de trofeos por sesión en memoria y pantalla final con código QR.</p>
+
+      <div class="ficha">
+        <div class="ficha-item">
+          <span class="ficha-label">Producción</span>
+          <span class="ficha-val mono"><a href="https://ic-tv.vercel.app" target="_blank" rel="noopener">ic-tv.vercel.app</a></span>
+        </div>
+        <div class="ficha-item">
+          <span class="ficha-label">Infraestructura</span>
+          <span class="ficha-val">Vercel (SPA Rewrite a /index.html)</span>
+        </div>
+        <div class="ficha-item">
+          <span class="ficha-label">Estado</span>
+          <span class="ficha-val">Operativo en producción</span>
+        </div>
+        <div class="ficha-item">
+          <span class="ficha-label">Stack Core</span>
+          <span class="ficha-val">React 19, TypeScript 6, Vite 8, Tailwind v4</span>
+        </div>
+        <div class="ficha-item">
+          <span class="ficha-label">Estado y Animación</span>
+          <span class="ficha-val">Zustand 5, React Router 7, Framer Motion 12</span>
+        </div>
+        <div class="ficha-item">
+          <span class="ficha-label">Repositorio</span>
+          <span class="ficha-val mono"><a href="https://github.com/socialmediaic/ic-tv" target="_blank" rel="noopener">socialmediaic/ic-tv</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-body">
+      <div class="side-nav-wrap">
+        <nav class="side-nav" aria-label="Contenido">
+          <p class="side-nav-title">Contenido</p>
+          <ul id="tocList">
+            <li><a class="active" href="#rutas">01. Vistas y fondos por ruta</a></li>
+            <li><a href="#componentes">02. Componentes y store</a></li>
+            <li><a href="#operacion">03. Edición rápida y Vercel</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <main>
+        <section id="rutas">
+          <h2><span class="sec-num">01</span>Mapa de rutas SPA y fondos audiovisuales</h2>
+          <p>
+            Diseñado para interacción táctil en pantalla completa (paneles translúcidos <code>backdrop-blur</code>, feedback <code>active:scale-95</code> y grilla adaptativa 2x3 en vertical / 3x2 en horizontal). El layout maestro <code>src/components/Layout.tsx</code> resuelve dinámicamente el fondo de pantalla según <code>location.pathname</code> con transiciones <code>AnimatePresence mode="wait"</code>.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Ruta</th>
+                  <th style="width: 22%;">Vista</th>
+                  <th style="width: 19%;">Fondo (<code>public/</code>)</th>
+                  <th>Contenido</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">/</td>
+                  <td class="mono">Home.tsx</td>
+                  <td class="mono">YouTube loop (fallback bg-main.jpg)</td>
+                  <td>6 tarjetas de navegación, barra inferior de 7 trofeos y botón flotante <em>ADMISIÓN</em>.</td>
+                </tr>
+                <tr>
+                  <td class="mono">/quienes-somos</td>
+                  <td class="mono">QuienesSomos.tsx</td>
+                  <td class="mono">bg-info.jpg</td>
+                  <td>Respaldo de Corporación Educativa Continental (CIE) y botón que abre <code>VideoModal</code>.</td>
+                </tr>
+                <tr>
+                  <td class="mono">/becas/*</td>
+                  <td class="mono">Becas.tsx</td>
+                  <td class="mono">bg_glass_1.jpg</td>
+                  <td>Subrutas informativas sobre Beca 18, Beca Excelencia y alternativas de financiamiento.</td>
+                </tr>
+                <tr>
+                  <td class="mono">/carreras/*</td>
+                  <td class="mono">Carreras.tsx</td>
+                  <td class="mono">bg-info.jpg</td>
+                  <td>Explorador por modalidad Presencial y áreas académicas del Instituto.</td>
+                </tr>
+                <tr>
+                  <td class="mono">/internacionalizacion</td>
+                  <td class="mono">Internacionalizacion.tsx</td>
+                  <td class="mono">bg_glass_3.jpg</td>
+                  <td>Mapa interactivo con convenios globales y testimonios por país seleccionado.</td>
+                </tr>
+                <tr>
+                  <td class="mono">/ruta-continental</td>
+                  <td class="mono">RutaContinental.tsx</td>
+                  <td class="mono">bg_glass_4.jpg</td>
+                  <td>Continuidad formativa apoyada en <code>public/imagen-ruta.jpg</code>.</td>
+                </tr>
+                <tr>
+                  <td class="mono">/empleabilidad</td>
+                  <td class="mono">Empleabilidad.tsx</td>
+                  <td class="mono">bg_glass_3.jpg</td>
+                  <td>Indicadores de inserción laboral, bolsa de trabajo y alianzas empresariales.</td>
+                </tr>
+                <tr>
+                  <td class="mono">/admision</td>
+                  <td class="mono">Admision.tsx</td>
+                  <td class="mono">bg-main.jpg</td>
+                  <td>Flujo en 2 pasos (<em>Selección Previa</em> → <em>Inicio General</em>).</td>
+                </tr>
+                <tr>
+                  <td class="mono">/qr</td>
+                  <td class="mono">QrCode.tsx</td>
+                  <td class="mono">bg-main.jpg</td>
+                  <td>Código QR escaneable hacia <code>https://icontinental.edu.pe/</code> y reinicio de sesión.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="componentes">
+          <h2><span class="sec-num">02</span>Componentes reutilizables y progreso (<code>useGamificationStore.ts</code>)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 34%;">Archivo</th>
+                  <th>Responsabilidad técnica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">src/components/Layout.tsx</td>
+                  <td>Contenedor persistente, botón flotante <em>Inicio</em> (oculto en <code>/</code>), toast de logro desbloqueado (4 segundos) y modal de exploración completada.</td>
+                </tr>
+                <tr>
+                  <td class="mono">src/components/VideoModal.tsx</td>
+                  <td>Modal fullscreen con backdrop blur y función <code>getEmbedUrl()</code> que extrae el ID de YouTube soportando <code>watch?v=</code>, <code>youtu.be/</code>, <code>shorts/</code> y <code>embed/</code>, forzando <code>?autoplay=1</code> (fallback por defecto: <code>HhZaHf8RP6g</code>).</td>
+                </tr>
+                <tr>
+                  <td class="mono">src/components/GlassButton.tsx</td>
+                  <td>Botón translúcido reutilizado en acciones principales (<code>primary</code> / <code>transparent</code>) del layout, portada y pantalla QR.</td>
+                </tr>
+                <tr>
+                  <td class="mono">src/components/RetroButton.tsx</td>
+                  <td>Variante secundaria de botón estilizado para pantallas internas.</td>
+                </tr>
+                <tr>
+                  <td class="mono">src/store/useGamificationStore.ts</td>
+                  <td>Store Zustand en RAM (sin <code>localStorage</code>) con <code>visitedSections</code>, <code>achievements</code>, <code>markVisited()</code>, <code>unlockAchievement()</code> y <code>reset()</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Activación del logro:</strong> Al visitar las 7 rutas principales (<code>quienes-somos</code>, <code>becas</code>, <code>carreras</code>, <code>internacionalizacion</code>, <code>ruta-continental</code>, <code>empleabilidad</code> y <code>admision</code>), <code>Home.tsx</code> desbloquea <code>'Explorador Experto'</code> y <code>Layout.tsx</code> abre el modal de cierre al volver a <code>/</code> con acceso directo a <code>/qr</code>.</li>
+            <li><strong>Reinicio de sesión:</strong> No existe temporizador de inactividad; el estado se limpia mediante los botones manuales <em>Reiniciar Exploración</em> (modal) o <em>Volver al Inicio</em> (<code>/qr</code>), o recargando la pestaña del kiosko.</li>
+          </ul>
+        </section>
+
+        <section id="operacion">
+          <h2><span class="sec-num">03</span>Puntos de edición rápida y despliegue en Vercel</h2>
+          <ul>
+            <li><strong>Video de fondo en portada:</strong> URL hardcodeada en el <code>&lt;iframe&gt;</code> de <code>src/components/Layout.tsx</code> (<code>youtube.com/embed/Fd-Z-69vAKc</code> con <code>autoplay=1&amp;mute=1&amp;loop=1</code>).</li>
+            <li><strong>Destino del código QR:</strong> <code>src/views/QrCode.tsx</code> genera la imagen en vivo con <code>https://api.qrserver.com/v1/create-qr-code/?size=250x250&amp;data=https://icontinental.edu.pe/</code>. Para una campaña puntual (o enlace de Trace IC), actualizar el parámetro <code>data=</code> o reemplazar el <code>&lt;img&gt;</code> por un SVG estático en <code>public/</code> si la feria opera sin red estable.</li>
+            <li><strong>Logo institucional:</strong> Referenciado externamente desde <code>https://icontinental.edu.pe/wp-content/uploads/2026/01/ic-logo-png2@2x.png</code> en <code>Home.tsx</code>.</li>
+            <li><strong>Compilación y routing en Vercel:</strong> El script <code>build</code> corre <code>tsc -b &amp;&amp; vite build</code> con Tailwind v4 (<code>@tailwindcss/vite</code>). El archivo <code>vercel.json</code> reescribe todas las rutas (<code>/(.*)</code>) hacia <code>/index.html</code> para evitar 404 al recargar subrutas directamente en el navegador del tótem.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <span>Instituto Continental · Documentación Técnica</span>
+      <span class="accent-mark">socialmediaic/ic-tv</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const sunSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line></svg>';
+      const moonSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+      const saved = localStorage.getItem('ic_doc_theme') || 'dark';
+
+      function setTheme(t) {
+        root.setAttribute('data-theme', t);
+        localStorage.setItem('ic_doc_theme', t);
+        btn.innerHTML = t === 'dark' ? sunSvg : moonSvg;
+        btn.setAttribute('title', t === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+      }
+      setTheme(saved);
+
+      btn.addEventListener('click', function () {
+        setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      const links = document.querySelectorAll('#tocList a');
+      const secs = document.querySelectorAll('main section');
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            const id = '#' + e.target.id;
+            links.forEach(function (a) {
+              a.classList.toggle('active', a.getAttribute('href') === id);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -75% 0px' });
+
+      secs.forEach(function (s) { obs.observe(s); });
+    })();
+  </script>
+</body>
+</html>

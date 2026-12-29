@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #e4000b;
+  --font-modern: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  color: white;
+  font-family: var(--font-modern);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none; /* Kiosko estricto sin scroll */
+  
+  background-color: #111;
+  background-image: url('/bg_glass_2.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* Utilidades Glassmorphism puro, sin color */
+.glass-panel {
+  @apply backdrop-blur-[20px] bg-white/5 border border-white/15 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.5)] rounded-[32px];
+}
+
+/* App Icon style para el Home */
+.app-icon-squircle {
+  @apply backdrop-blur-[20px] bg-white/10 border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_8px_16px_rgba(0,0,0,0.3)] rounded-[22.5%];
+}
